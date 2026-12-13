@@ -1,6 +1,7 @@
-import {makeJapanCounter, makeTacticBoard} from './japan-counter.js?v=20261213keeper';
-import {boards} from '../data/tactic-boards.js?v=20261213keeper';
-import {selectEdition, normalizeSearch} from '../locales/editions.js?v=20261213keeper';
+import {makeMidfieldPortraits} from './portraits.js?v=20261213pair';
+import {makeJapanCounter, makeTacticBoard} from './japan-counter.js?v=20261213pair';
+import {boards} from '../data/tactic-boards.js?v=20261213pair';
+import {selectEdition, normalizeSearch} from '../locales/editions.js?v=20261213pair';
 const {locale, copy, graph: {types,nodes,edges,people}}=selectEdition(document.documentElement.lang);
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
@@ -104,6 +105,7 @@ function display(){
  const n=data.get(selected);
  if(!n){detail.replaceChildren(el('div',copy.introLabel,'kicker'),el('h2',copy.introTitle),el('p',copy.introBody));return;}
  detail.replaceChildren(el('div',n.year+' ｜ '+types[n.type],'kicker'),el('h2',n.title),el('p',n.intro,'intro'),el('p',n.text));
+ if(n.id==='midfield')detail.append(makeMidfieldPortraits());
  activeBoard=n.id==='japan-mid-block'?makeJapanCounter():Object.hasOwn(boards,n.id)?makeTacticBoard(boards[n.id]):null;
  if(activeBoard){
   split.classList.add('has-tactic');

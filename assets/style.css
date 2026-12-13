@@ -34,3 +34,6 @@
 @media(max-width:460px){
  .story .japan-counter{margin-inline:-10px;padding:9px}
 }
+
+
+.portrait-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.football-portrait{margin:0;min-width:0}.football-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}.football-portrait figcaption{color:var(--ink);font-size:.82rem;line-height:1.5;text-align:center;margin-top:6px;overflow-wrap:anywhere}.portrait-disclaimer{font-size:.75rem;line-height:1.6;color:var(--muted)}.portrait-unavailable{padding:8px;border:1px solid var(--edge);border-radius:10px}.people-card .football-portrait{margin:0}.people-card .portrait-disclaimer{margin:0}

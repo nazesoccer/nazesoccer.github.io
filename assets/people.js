@@ -1,4 +1,5 @@
-import { selectEdition, normalizeSearch } from '../locales/editions.js?v=20261213p2';
+import {makePortrait} from './portraits.js?v=20261213pair';
+import { selectEdition, normalizeSearch } from '../locales/editions.js?v=20261213pair';
 
 const {locale, graph:{people}}=selectEdition(document.documentElement.lang);
 const input=document.getElementById('people-search');
@@ -18,7 +19,9 @@ function cardFor(person){
  link.href='./?'+new URLSearchParams({person:person.id})+'#node='+encodeURIComponent(person.anchor);
  const tags=make('span','people-tags');
  tags.append(make('span','people-region',regions[person.region]),make('span','people-role',person.role));
+ const portrait=makePortrait(person.id);if(portrait)link.append(portrait);
  link.append(tags,make('h2','',person.name),make('p','',person.summary),make('span','people-card-cta','マップでたどる →'));
+ if(portrait){const note=make('p','portrait-disclaimer','人物をイメージしたオリジナルイラストです。');link.append(note);}
  item.append(link);
  return item;
 }
