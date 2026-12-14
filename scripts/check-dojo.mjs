@@ -31,8 +31,8 @@ function open(store,random=()=>0){
  const q=()=>bank.find(q=>q[2]===title());
  return {id,mode,hit,title,options,feedback,choose,q};
 }
-assert.equal(bank.length,24);
-assert.equal(new Set(bank.map(q=>q[0])).size,24);
+assert.equal(bank.length,28);
+assert.equal(new Set(bank.map(q=>q[0])).size,28);
 for(const q of bank){assert.equal(q[3].length,4);assert.equal(new Set(q[3]).size,4);assert.ok(q[3][q[4]]);}
 assert.deepEqual(shuffle([0,1,2,3],()=>0),[1,2,3,0]);
 const one=open(storage(),()=>0), two=open(storage(),()=>.999);
@@ -56,7 +56,7 @@ assert.equal(ui.id('quiz-progress').value,1);
 ui.id('next-question').click();
 const second=[ui.title(),ui.options()];
 ui.mode.people.click();
-assert.equal(ui.id('question-number').textContent,'1 / 6 問');
+assert.equal(ui.id('question-number').textContent,'1 / 10 問');
 ui.choose(ui.options().findIndex(x=>x===ui.q()[3][ui.q()[4]]));
 assert.equal(ui.feedback(),'○ 正解！');
 assert.match(ui.id('quiz-source').href,/^https:\/\//);
@@ -106,4 +106,16 @@ for(const [mode,qid] of Object.entries(diagrams)){
  }
  assert.equal(run.id('summary-title').textContent,'6問中 6問正解');
 }
-console.log('Passed: all 24 unique, both shuffles, per-mode resume through reload, scoring and review, consent guard.');
+const storyIds=['person-nakamura','person-lewandowski','person-sawa','person-neymar'];
+for(const qid of storyIds){
+ const row=bank.find(q=>q[0]===qid);
+ assert.equal(row[1],'people');
+ const only=storage();
+ only.setItem('nazesoccer.dojo.v1',JSON.stringify({mode:'people',runs:{people:{order:[[qid,[2,0,3,1]]],answers:[],i:0,done:false,review:true}}}));
+ const game=open(only);
+ game.choose(game.options().indexOf(row[3][row[4]]));
+ assert.equal(game.feedback(),'○ 正解！');
+ assert.match(game.id('quiz-source').href,/^https:\/\//);
+}
+
+console.log('Passed: all 28 unique, both shuffles, per-mode resume through reload, scoring and review, consent guard.');
