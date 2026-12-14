@@ -20,7 +20,7 @@ function open(store,random=()=>0){
  const mode=Object.fromEntries(['all','tactics','rules','ref','people'].map(x=>{
   const el=new Elem(); el.dataset={mode:x};return [x,el];
  }));
- for(const key of ['lanes','offside','var','third','goal'])id('diagram-'+key).content={cloneNode:()=>new Elem()};
+ for(const key of ['lanes','offside','var','third','goal','counterpress','throwfeet','indirectfk'])id('diagram-'+key).content={cloneNode:()=>new Elem()};
  const hit=[];
  setup({getElementById:id,createElement:()=>new Elem(),querySelectorAll:()=>Object.values(mode)},
  {storage:store,random,analytics:{recordDojo:(...args)=>hit.push(args)}});
@@ -31,8 +31,8 @@ function open(store,random=()=>0){
  const q=()=>bank.find(q=>q[2]===title());
  return {id,mode,hit,title,options,feedback,choose,q};
 }
-assert.equal(bank.length,21);
-assert.equal(new Set(bank.map(q=>q[0])).size,21);
+assert.equal(bank.length,24);
+assert.equal(new Set(bank.map(q=>q[0])).size,24);
 for(const q of bank){assert.equal(q[3].length,4);assert.equal(new Set(q[3]).size,4);assert.ok(q[3][q[4]]);}
 assert.deepEqual(shuffle([0,1,2,3],()=>0),[1,2,3,0]);
 const one=open(storage(),()=>0), two=open(storage(),()=>.999);
@@ -45,7 +45,7 @@ const wrong=ui.options().findIndex(x=>x!==ui.q()[3][ui.q()[4]]);
 const initial=[ui.title(),ui.options()];
 ui.choose(wrong);
 assert.equal(ui.feedback(),'× 不正解');
-assert.equal(ui.id('question-number').textContent,'1 / 15 問');
+assert.equal(ui.id('question-number').textContent,'1 / 18 問');
 assert.equal(ui.id('mini-lesson').hidden,false);
 assert.deepEqual(ui.hit,[['dojo_first_answer','all']]);
 ui=open(save);
@@ -63,20 +63,20 @@ assert.match(ui.id('quiz-source').href,/^https:\/\//);
 ui.mode.all.click();
 assert.deepEqual([ui.title(),ui.options()],second);
 assert.equal(ui.feedback(),undefined);
-for(let n=1;n<15;n++){
+for(let n=1;n<18;n++){
  ui.choose(ui.options().findIndex(x=>x===ui.q()[3][ui.q()[4]]));
  assert.equal(ui.feedback(),'○ 正解！');
  ui.id('next-question').click();
 }
-assert.equal(ui.id('summary-title').textContent,'15問中 14問正解');
+assert.equal(ui.id('summary-title').textContent,'18問中 17問正解');
 assert.ok(ui.hit.some(([e,m])=>e==='dojo_complete'&&m==='all'));
-ui=open(save);assert.equal(ui.id('summary-title').textContent,'15問中 14問正解');
+ui=open(save);assert.equal(ui.id('summary-title').textContent,'18問中 17問正解');
 ui.id('retry-missed').click();
 assert.equal(ui.title(),initial[0]);
 assert.equal(ui.id('question-number').textContent,'1 / 1 問');
 ui=open(save);assert.equal(ui.title(),initial[0]);
 ui.id('restart-quiz').click();
-assert.equal(ui.id('question-number').textContent,'1 / 15 問');
+assert.equal(ui.id('question-number').textContent,'1 / 18 問');
 const malformed=storage();
 malformed.setItem('nazesoccer.dojo.v1','{wrong');assert.ok(open(malformed).title());
 assert.ok(open({getItem(){throw Error('disabled')},setItem(){throw Error('disabled')}}).title());
@@ -92,4 +92,18 @@ assert.equal(ga.recordDojo('unknown','people'),false);
 assert.equal(ga.recordDojo('dojo_complete','unknown'),false);
 ga.set(false);assert.equal(ga.recordDojo('dojo_complete','people'),false);
 assert.equal(w.dataLayer.filter(e=>e[1]==='dojo_first_answer').length,1);
-console.log('Passed: all 21 unique, both shuffles, per-mode resume through reload, scoring and review, consent guard.');
+const previous=storage();
+previous.setItem('nazesoccer.dojo.v1',JSON.stringify({mode:'all',runs:{all:{order:[['var-role',[3,2,1,0]]],answers:[3],i:0,done:false,review:true}}}));
+const old=open(previous);assert.equal(old.q()[0],'var-role');assert.equal(old.feedback(),'× 不正解');assert.match(old.id('dojo-resume').textContent,/続きから/);
+const diagrams={tactics:'counter-press',rules:'throw-in-feet',ref:'indirect-fk-signal'};
+for(const [mode,qid] of Object.entries(diagrams)){
+ const run=open(storage(),()=>.999);run.mode[mode].click();
+ for(let i=0;i<6;i++){
+  const row=run.q(); assert.ok(row); const correct=row[3][row[4]];
+  run.choose(run.options().indexOf(correct)); assert.equal(run.feedback(),'○ 正解！');
+  if(row[0]===qid){assert.equal(run.id('mini-lesson').hidden,false);assert.match(run.id('quiz-source').href,/^https:\/\//);}
+  run.id('next-question').click();
+ }
+ assert.equal(run.id('summary-title').textContent,'6問中 6問正解');
+}
+console.log('Passed: all 24 unique, both shuffles, per-mode resume through reload, scoring and review, consent guard.');
