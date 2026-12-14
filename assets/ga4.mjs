@@ -1,12 +1,12 @@
 // assets/ga4.js (ES module; only this site, no production ID yet).
 export const settings = Object.freeze({origin: 'https://nazesoccer.github.io', measurementId: 'G-G7818GYPTE'});
 const pref = 'nazesoccer.analytics.v1';
-const allowedPages = new Map([['/', '/'], ['/index.html', '/'], ['/people.html', '/people.html']]);
+const allowedPages = new Map([['/', '/'], ['/index.html', '/'], ['/people.html', '/people.html'], ['/dojo.html', '/dojo.html']]);
 const denied = {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'};
 export function connectAnalytics(w=window, d=document, cfg=settings) {
   const {origin, measurementId:id} = cfg;
   const page = allowedPages.get(w.location.pathname) ?? (cfg.freeQuizPath && cfg.freeQuizPath === w.location.pathname && /^\/[a-z0-9][a-z0-9/-]*\.html$/.test(cfg.freeQuizPath) ? cfg.freeQuizPath : null);
-  const noop = {ready:false,get:()=>false, set:()=>false, newQuizRun:()=>({start(){},complete(){},buyClick(){}})};
+  const noop = {ready:false,get:()=>false, set:()=>false, recordDojo:()=>false, newQuizRun:()=>({start(){},complete(){},buyClick(){}})};
   if (w.location.origin !== origin || !page || !/^G-[A-Z0-9]{6,20}$/.test(id)
       || w.gtag || w.dataLayer || w.navigator.globalPrivacyControl === true) return noop;
   let consent = false, loaded = false, epoch = 0;
@@ -49,7 +49,9 @@ export function connectAnalytics(w=window, d=document, cfg=settings) {
   }
   try {if(w.localStorage.getItem(pref)==='grant') set(true,false);} catch{}
   w.addEventListener('storage',e=>{if(e.key===pref) set(e.newValue==='grant',false);});
-  return {ready:true,get:()=>consent, set, newQuizRun(quizId){
+  return {ready:true,get:()=>consent, set, recordDojo(name,mode){
+    return page==='/dojo.html' && ['dojo_first_answer','dojo_resume','dojo_complete'].includes(name) && ['all','tactics','rules','ref','people'].includes(mode) && emit(name,{quiz_mode:mode});
+  }, newQuizRun(quizId){
     const known = page === cfg.freeQuizPath && quizId === 'neuer-free';
     let startEpoch = -1, state = 0;
     return {

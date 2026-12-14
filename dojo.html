@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ファイブレーン・オフサイド・VAR。サッカーの基本を、無料の4択でテンポよく。">
+<title>サッカー問題道場 | なぜサッカー</title><link rel="icon" href="./nazesoccer-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./assets/style.css"><link rel="stylesheet" href="./assets/dojo.css?v=4"><script type="module" src="./assets/dojo.mjs?v=4"></script><link rel="stylesheet" href="./assets/analytics-choice.css"></head>
+<body><header class="mast"><a class="brand" href="https://nazesoccer.github.io/">なぜサッカー</a><nav aria-label="サイト内リンク"><a href="https://nazesoccer.github.io/#map">マップ</a><a href="https://nazesoccer.github.io/people.html">人物図鑑</a></nav></header>
+<main class="dojo"><header class="dojo-head"><p class="kicker">NAZE SOCCER / BASIC</p><h1>サッカー問題道場</h1><p>知っているつもりを、1問ずつ確かめよう。</p></header>
+<nav class="dojo-modes" aria-label="出題カテゴリ"><button type="button" data-mode="all" aria-pressed="true">基本すべて</button><button type="button" data-mode="tactics" aria-pressed="false">戦術用語</button><button type="button" data-mode="rules" aria-pressed="false">競技規則</button><button type="button" data-mode="ref" aria-pressed="false">審判・VAR</button><button type="button" data-mode="people" aria-pressed="false">人物当て</button></nav><p id="dojo-resume" class="dojo-resume" role="status" hidden></p><p id="dojo-storage" class="dojo-storage">進み具合はこのブラウザに自動保存されます。</p>
+<section class="dojo-card" id="quiz" aria-labelledby="question-title"><div class="dojo-stats"><span id="question-number"></span><span id="quiz-score"></span><span id="streak"></span></div><progress id="quiz-progress" value="0" max="1" aria-label="回答した問題数"></progress>
+<p class="dojo-badge" id="question-category"></p><h2 id="question-title" tabindex="-1">問題を読み込んでいます…</h2>
+<div id="dojo-options" class="dojo-options" role="group" aria-label="選択肢"></div>
+<div id="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="dojo-actions" id="quiz-actions" hidden><button id="next-question" class="primary" type="button">次の問題 →</button><a id="quiz-source" target="_blank" rel="noreferrer noopener">出典</a></div>
+<details id="mini-lesson" class="dojo-lesson" hidden><summary>図解で確認</summary><div id="lesson-diagram"></div></details>
+<noscript><p>回答するにはJavaScriptを有効にしてください。</p></noscript></section>
+<section class="dojo-card" id="summary" aria-labelledby="summary-title" hidden><p class="dojo-badge">結果</p><h2 id="summary-title" tabindex="-1"></h2><p id="summary-note"></p><div class="dojo-actions"><button id="retry-missed" class="primary" type="button">間違えた問題だけ解く</button><button id="restart-quiz" type="button">最初から解く</button></div></section>
+<template id="diagram-lanes"><figure><svg viewBox="0 0 320 154" role="img" aria-label="大外、内側、中央、内側、大外の5レーン。攻撃方向は上">
+<rect x="10" y="9" width="300" height="108" rx="6" fill="#2e604b"/><path d="M70 10v106m60-106v106m60-106v106m60-106v106" stroke="#f7ffe9" stroke-width="2"/><path d="M71 10h58v106H71zm120 0h58v106h-58z" fill="#e3b85f" opacity=".85"/>
+<text x="160" y="63" fill="white" text-anchor="middle" font-size="22">↑</text><g fill="#173d31" font-size="13" text-anchor="middle"><text x="40" y="141">左大外</text><text x="100" y="141">左内側</text><text x="160" y="141">中央</text><text x="220" y="141">右内側</text><text x="280" y="141">右大外</text></g>
+</svg><figcaption>黄色は中央と大外の間にある「ハーフスペース」。線は戦術を説明するための区分です。</figcaption></figure></template>
+<template id="diagram-offside"><figure><svg viewBox="0 0 320 160" role="img" aria-label="左はパスを出した瞬間、右は受けた瞬間。位置を判定するのは左">
+<g fill="#2e604b"><rect x="8" y="34" width="144" height="92" rx="5"/><rect x="168" y="34" width="144" height="92" rx="5"/></g>
+<g fill="#173d31" font-size="13" text-anchor="middle"><text x="80" y="22">① パスを出す瞬間</text><text x="240" y="22">② ボールを受ける瞬間</text><text x="80" y="149">ここで位置を見る</text><text x="240" y="149">ここでは位置を決めない</text></g>
+<path d="M80 36v88m160-88v88" stroke="#fff" stroke-dasharray="4 4"/><path d="M35 94L59 78m140 21l88-30" stroke="#fff" stroke-width="2"/>
+<g fill="#ffdc76"><circle cx="61" cy="76" r="8"/><circle cx="287" cy="68" r="8"/></g><g fill="#f5b4aa"><circle cx="112" cy="60" r="7"/><circle cx="266" cy="59" r="7"/></g>
+</svg><figcaption>黄色が受け手。②で相手より前でも、位置を判定する基準は①です。</figcaption></figure></template>
+<template id="diagram-var"><figure><svg viewBox="0 0 320 129" role="img" aria-label="映像担当のVARが主審を補助し、主審が最終判定する">
+<rect x="8" y="24" width="126" height="73" rx="10" fill="#e8efe9"/><rect x="186" y="24" width="126" height="73" rx="10" fill="#dcefe3"/><path d="M137 59h43m-8-6l8 6-8 6" fill="none" stroke="#285a45" stroke-width="3"/><g fill="#173d31" text-anchor="middle"><text x="71" y="52" font-size="17">VAR</text><text x="71" y="75" font-size="12">映像で補助する</text><text x="249" y="52" font-size="17">主審</text><text x="249" y="75" font-size="12">最終判定を下す</text></g>
+</svg><figcaption>映像担当が判定を置き換えるのではなく、主審を助けます。</figcaption></figure></template>
+<template id="diagram-third"><figure><svg viewBox="0 0 320 150" role="img" aria-label="AからB、Bから走り込むCへパスする図">
+<rect x="6" y="8" width="308" height="128" rx="8" fill="#2e604b"/><defs><marker id="third-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#ffdc76"/></marker></defs><path d="M60 104l88-59m23 0l87 38" fill="none" stroke="#ffdc76" stroke-width="3" marker-end="url(#third-arrow)"/><g fill="#d9f476"><circle cx="48" cy="108" r="14"/><circle cx="159" cy="41" r="14"/><circle cx="270" cy="86" r="14"/></g><g fill="#173d31" font-size="15" text-anchor="middle"><text x="48" y="113">A</text><text x="159" y="46">B</text><text x="270" y="91">C</text></g><path d="M86 107l129-14" stroke="#f5b4aa" stroke-width="2" stroke-dasharray="4 4"/>
+</svg><figcaption>AからCへ直接通しにくい場面で、Bを経由してCにつなぎます。</figcaption></figure></template>
+<template id="diagram-goal"><figure><svg viewBox="0 0 320 132" role="img" aria-label="左はボールがラインにかかりノーゴール、右は全体が越えてゴール">
+<g fill="#2e604b"><rect x="8" y="10" width="144" height="87" rx="6"/><rect x="168" y="10" width="144" height="87" rx="6"/></g><path d="M78 11v85m160-85v85" stroke="#fff" stroke-width="4"/><g fill="#ffdc76" stroke="#173d31" stroke-width="2"><circle cx="85" cy="53" r="15"/><circle cx="272" cy="53" r="15"/></g><g fill="#173d31" font-size="13" text-anchor="middle"><text x="80" y="121">× ラインにかかっている</text><text x="240" y="121">○ 全体が越えている</text></g>
+</svg><figcaption>上から見た図。ボールの先端や中心ではなく、全体で判断します。</figcaption></figure></template>
+</main><details data-ga4-settings class="analytics-choice"><summary>アクセス解析の設定</summary><p><button type="button" data-ga4-allow>許可する</button> <button type="button" data-ga4-reject>許可しない・取り消す</button></p><p data-ga4-status role="status">アクセス解析：無効です</p></details><footer>無料・登録不要</footer></body></html>
