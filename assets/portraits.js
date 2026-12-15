@@ -1,4 +1,5 @@
 const portraits={
+ messi:{name:'リオネル・メッシ',src:new URL('./messi-portrait.webp',import.meta.url).href},
  xavi:{name:'シャビ',src:new URL('./xavi-portrait.webp',import.meta.url).href},
  iniesta:{name:'アンドレス・イニエスタ',src:new URL('./iniesta-portrait.webp',import.meta.url).href},
 };

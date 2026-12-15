@@ -1,4 +1,4 @@
-import {makePortrait} from './portraits.js?v=20261213pair';
+import {makePortrait} from './portraits.js?v=20261215messi';
 import { selectEdition, normalizeSearch } from '../locales/editions.js?v=20261213pair';
 
 const {locale, graph:{people}}=selectEdition(document.documentElement.lang);
