@@ -1,4 +1,4 @@
-import {makeMidfieldPortraits, makePortrait} from './portraits.js?v=20261215messi';
+import {makeMidfieldPortraits, makePortrait} from './portraits.js?v=20261215allpeople';
 import {makeJapanCounter, makeTacticBoard} from './japan-counter.js?v=20261213pair';
 import {boards} from '../data/tactic-boards.js?v=20261213pair';
 import {selectEdition, normalizeSearch} from '../locales/editions.js?v=20261213pair';
@@ -106,7 +106,11 @@ function display(){
  if(!n){detail.replaceChildren(el('div',copy.introLabel,'kicker'),el('h2',copy.introTitle),el('p',copy.introBody));return;}
  detail.replaceChildren(el('div',n.year+' ｜ '+types[n.type],'kicker'),el('h2',n.title),el('p',n.intro,'intro'),el('p',n.text));
  if(n.id==='midfield')detail.append(makeMidfieldPortraits());
- if(n.id==='messi')detail.append(makePortrait('messi'),el('p','人物をイメージしたオリジナルイラストです。','portrait-disclaimer'));
+ else{
+  const person=people.find(({anchor})=>anchor===n.id);
+  const portrait=person&&makePortrait(person.id);
+  if(portrait)detail.append(portrait,el('p','人物をイメージしたオリジナルイラストです。','portrait-disclaimer'));
+ }
  activeBoard=n.id==='japan-mid-block'?makeJapanCounter():Object.hasOwn(boards,n.id)?makeTacticBoard(boards[n.id]):null;
  if(activeBoard){
   split.classList.add('has-tactic');

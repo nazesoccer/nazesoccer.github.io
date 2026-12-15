@@ -1,0 +1,57 @@
+/* Shared by all public pages. Keep the map and quiz anchors below the pinned bar. */
+html { scroll-padding-block-start: 4.6rem; }
+.mast.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+  max-width: none;
+  margin: 0 0 .65rem;
+  padding: 0 max(clamp(12px, 3vw, 36px), calc((100% - 1420px) / 2 + 36px));
+  background: var(--paper);
+  border-block-end: 1px solid var(--edge);
+  box-shadow: 0 2px 10px #173d3112;
+}
+.site-header .site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  column-gap: .45rem;
+  margin-block: .3rem;
+  font-weight: 800;
+  font-size: .98rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-brand img { display: block; border-radius: 6px; }
+.site-brand small { font-size: .72em; color: var(--muted); }
+.mast.site-header .site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 .35rem;
+  margin-inline-start: auto;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .45rem;
+  border-block-end: 2px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a:hover { text-decoration: underline; }
+.site-nav a[aria-current="page"] { border-block-end-color: var(--green); font-weight: 800; }
+@media (max-width: 580px) {
+  html { scroll-padding-block-start: 6.65rem; }
+  .mast.site-header { flex-direction: column; align-items: flex-start; }
+  .site-header .site-brand { margin-block: .1rem 0; }
+  .mast.site-header .site-nav { margin-inline-start: 0; width: 100%; }
+}
+@media (max-width: 300px) {
+  html { scroll-padding-block-start: 9.4rem; }
+}
