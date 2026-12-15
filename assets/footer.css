@@ -83,3 +83,16 @@
 .nz-footer .nz-footer-brand { align-self: start; }
 .nz-footer .nz-footer-local { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 14px; }
 .nz-footer .nz-footer-local a { display: inline-flex; align-items: center; min-height: 44px; color: var(--foot-paper); font-size: .82rem; text-underline-offset: .22em; }
+.nz-footer .nz-footer-settings-link {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid #91a48d;
+  color: var(--foot-paper);
+  font-size: .88rem;
+  text-underline-offset: .22em;
+}
+.nz-settings-destination:not(:target) { display: none; }
+.nz-settings-destination { display: block; }
+.nz-settings-destination .analytics-choice { border-top: 0; }
