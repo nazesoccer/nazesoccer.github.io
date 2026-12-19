@@ -16,3 +16,7 @@
 リンクの順序・文言・遷移先は `scripts/render-layout.mjs`、見た目は `assets/header.css` と `assets/footer.css` で管理します。変更や新規ページ追加時は `node scripts/render-layout.mjs` で反映し、生成したHTMLもコミットします。GitHub Actionsは同コマンドの `--check` で欠落・重複・内容のずれを検査します。
 
 アクセス解析の設定は全ページのフッターからトップの設定欄へ移動できます。
+
+## Cloudflare Web Analytics
+
+GitHub Pages の本番公開3ページのみを計測します。URLのクエリは公開キャンペーン用の定型UTM値（厳格な許可リスト）のみ許容し、それ以外は対象外です。設定リンク・対象外のページ、DNT/GPC、拒否状態での送信も対象外です。GA4は従来どおり別集計・同意制です。HTMLのタグはレイアウト生成コマンドで同期します。

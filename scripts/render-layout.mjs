@@ -20,6 +20,8 @@ ${navigation}
 </header>`;
 }
 
+const publicAnalyticsPages = new Set(["/", "/dojo.html", "/people.html"]);
+const cloudflareModule = '<script type="module" src="/assets/cloudflare-analytics.mjs?v=2"></script>';
 const footer = `<footer class="nz-footer">
   <div class="nz-footer-brand"><img src="/nazesoccer-mark.svg?v=1" alt="" width="42" height="42"><div><strong>なぜサッカー</strong><small lang="en">NAZESOCCER</small></div><p class="nz-footer-tagline">名勝負の「なぜ？」をたどる。</p></div>
   <nav id="sister-site" aria-labelledby="nz-sister-title"><h2 id="nz-sister-title">姉妹サイト</h2>
@@ -62,6 +64,8 @@ for (const file of pagesIn(root)) {
     .replace(headerPattern, "")
     .replace(bodyOpen, opening => opening.trimEnd() + "\n" + header(path) + "\n")
     .replace(styles, "")
+    .replace(/<script type="module" src="\/assets\/cloudflare-analytics\.mjs\?v=[^"]+"><\/script>\n?/g, "")
+    .replace("</body>", publicAnalyticsPages.has(path) ? cloudflareModule + "\n</body>" : "</body>")
     .replace(/\s*<\/head>/, '\n<link rel="stylesheet" href="/assets/header.css?v=20261215">\n<link rel="stylesheet" href="/assets/footer.css?v=20261215-common">\n</head>');
   if (original.includes("\r\n")) next = next.replaceAll("\n", "\r\n");
   if (next !== original) {

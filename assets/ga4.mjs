@@ -64,11 +64,13 @@ export function connectAnalytics(w=window, d=document, cfg=settings) {
 export const analytics = typeof window === 'undefined' ? null : connectAnalytics();
 if (analytics && typeof document !== 'undefined') {
   const panel = document.querySelector('[data-ga4-settings]');
-  if (panel && !analytics.ready) panel.hidden = true;
+  if (panel && !analytics.ready) {
+    for (const button of panel.querySelectorAll('[data-ga4-allow], [data-ga4-reject]')) button.hidden = true;
+  }
   if (panel && analytics.ready) {
     const allow=panel.querySelector('[data-ga4-allow]'), reject=panel.querySelector('[data-ga4-reject]');
     const status=panel.querySelector('[data-ga4-status]');
-    const render=()=>{status.textContent=analytics.get()?'アクセス解析：許可しています':'アクセス解析：無効です';};
+    const render=()=>{status.textContent=analytics.get()?'Google アナリティクス：許可しています':'Google アナリティクス：無効です';};
     allow.addEventListener('click',()=>{analytics.set(true);render();});
     reject.addEventListener('click',()=>{analytics.set(false);render();});
     window.addEventListener('storage',render);
