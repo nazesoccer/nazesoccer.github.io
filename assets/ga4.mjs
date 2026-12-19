@@ -1,6 +1,5 @@
-// assets/ga4.js (ES module; only this site, no production ID yet).
+import {preferenceKey as pref, preferenceEvent} from './analytics-choice-events.mjs';
 export const settings = Object.freeze({origin: 'https://nazesoccer.github.io', measurementId: 'G-G7818GYPTE'});
-const pref = 'nazesoccer.analytics.v1';
 const allowedPages = new Map([['/', '/'], ['/index.html', '/'], ['/people.html', '/people.html'], ['/dojo.html', '/dojo.html']]);
 const denied = {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'};
 export function connectAnalytics(w=window, d=document, cfg=settings) {
@@ -47,8 +46,13 @@ export function connectAnalytics(w=window, d=document, cfg=settings) {
     emit('page_view');
     return true;
   }
-  try {if(w.localStorage.getItem(pref)==='grant') set(true,false);} catch{}
-  w.addEventListener('storage',e=>{if(e.key===pref) set(e.newValue==='grant',false);});
+  const sync = () => {
+    try {set(w.localStorage.getItem(pref) === 'grant', false);} catch {set(false, false);}
+  };
+  sync();
+  w.addEventListener('storage', e => {if (e.key === pref || e.key === null) sync();});
+  w.addEventListener(preferenceEvent, sync);
+  w.addEventListener('pageshow', e => {if (e.persisted) sync();});
   return {ready:true,get:()=>consent, set, recordDojo(name,mode){
     return page==='/dojo.html' && ['dojo_first_answer','dojo_resume','dojo_complete'].includes(name) && ['all','tactics','rules','ref','people'].includes(mode) && emit(name,{quiz_mode:mode});
   }, newQuizRun(quizId){
@@ -62,18 +66,3 @@ export function connectAnalytics(w=window, d=document, cfg=settings) {
   }};
 }
 export const analytics = typeof window === 'undefined' ? null : connectAnalytics();
-if (analytics && typeof document !== 'undefined') {
-  const panel = document.querySelector('[data-ga4-settings]');
-  if (panel && !analytics.ready) {
-    for (const button of panel.querySelectorAll('[data-ga4-allow], [data-ga4-reject]')) button.hidden = true;
-  }
-  if (panel && analytics.ready) {
-    const allow=panel.querySelector('[data-ga4-allow]'), reject=panel.querySelector('[data-ga4-reject]');
-    const status=panel.querySelector('[data-ga4-status]');
-    const render=()=>{status.textContent=analytics.get()?'Google アナリティクス：許可しています':'Google アナリティクス：無効です';};
-    allow.addEventListener('click',()=>{analytics.set(true);render();});
-    reject.addEventListener('click',()=>{analytics.set(false);render();});
-    window.addEventListener('storage',render);
-    render();
-  }
-}

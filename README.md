@@ -15,7 +15,7 @@
 
 リンクの順序・文言・遷移先は `scripts/render-layout.mjs`、見た目は `assets/header.css` と `assets/footer.css` で管理します。変更や新規ページ追加時は `node scripts/render-layout.mjs` で反映し、生成したHTMLもコミットします。GitHub Actionsは同コマンドの `--check` で欠落・重複・内容のずれを検査します。
 
-アクセス解析の設定は全ページのフッターからトップの設定欄へ移動できます。
+対象ページで未選択の場合にだけ、下部に設定バナーが表示されます。後からの変更・撤回は、フッターの「プライバシーポリシー」から行えます。設定ページは計測対象外です。既存の選択は引き継ぎます。
 
 ## Cloudflare Web Analytics
 

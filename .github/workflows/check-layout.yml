@@ -13,3 +13,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/render-layout.mjs --check
+      - run: node scripts/check-cloudflare-analytics.mjs

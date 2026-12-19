@@ -1,6 +1,7 @@
+import {preferenceKey as preference, preferenceEvent} from './analytics-choice-events.mjs';
+
 const origin = 'https://nazesoccer.github.io';
 const pages = new Set(['/', '/index.html', '/dojo.html', '/people.html']);
-const preference = 'nazesoccer.analytics.v1';
 const tagUrl = 'https://static.cloudflareinsights.com/beacon.min.js';
 const token = '1e19c2b7ee7c43feb0a339cb74d386ac';
 
@@ -62,14 +63,7 @@ export function connectCloudflare(w = window, d = document) {
     // document with the stored denial; previously sent traffic isn't retractable.
     try { if (w.localStorage.getItem(preference) === 'deny') w.location.reload(); } catch {}
   };
-  d.addEventListener('click', event => {
-    if (event.target?.closest('[data-ga4-reject]')) {
-      stopped = true;
-      // Google settings handles the preference on the clicked button.
-      // Run in a new task so the settings click handler has finished.
-      w.setTimeout(stop, 0);
-    }
-  }, true);
+  w.addEventListener(preferenceEvent, event => {if (event.detail === 'deny') stop();});
   w.addEventListener('storage', event => {
     if (event.key === preference && event.newValue === 'deny') stop();
   });
