@@ -44,12 +44,15 @@
 <details open data-ga4-settings class="analytics-choice">
 <summary>アクセス解析の設定</summary>
 <div class="footer-settings-body">
-<p>保護者の方へ：このサイトでは、同意した場合だけ、ページの閲覧やコンテンツの利用状況を Google アナリティクスで計測します。計測にはブラウザの識別用 Cookie が使われます。広告目的では使いません。許可しなくてもサイトは利用でき、あとからこの設定で取り消せます。</p>
+<p>保護者の方へ：このサイトでは、公開ページの閲覧数と表示の速さを把握するため、Cloudflare Web Analytics を使います。閲覧ページ、参照元、ブラウザーやOSの種類、表示時間などの情報が Cloudflare に送信されます。この解析に Cookie や端末の指紋情報による追跡は使いません。</p>
+<p>Google アナリティクスは許可した場合だけ、Cookie を使って閲覧や利用状況を計測します。どちらも広告には使いません。「許可しない・取り消す」を選ぶと、次に開くページ以降は両方の計測を停止します。切り替え前に開いていたページの計測データは送信される場合があります。設定にかかわらずサイトを利用できます。</p>
+<p><a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare によるデータの取り扱い</a></p>
 <p><a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noreferrer">Google によるデータの取り扱い</a></p>
 <p class="footer-settings-actions"><button type="button" data-ga4-allow>許可する</button> <button type="button" data-ga4-reject>許可しない・取り消す</button></p>
-<p data-ga4-status role="status">アクセス解析：無効です</p>
+<p data-ga4-status role="status">Google アナリティクス：無効です</p>
 </div>
 </details>
 </section>
 <script type="module" src="./assets/ga4.mjs"></script>
+<script type="module" src="/assets/cloudflare-analytics.mjs?v=1"></script>
 </body></html>
