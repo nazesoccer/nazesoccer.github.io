@@ -1,0 +1,33 @@
+.nz-consent[hidden], .nz-consent [hidden] {display:none!important}
+.nz-consent {
+  position:fixed; z-index:50; inset-inline:0; bottom:max(.5rem,env(safe-area-inset-bottom));
+  box-sizing:border-box; width:min(calc(100% - 1rem),48rem); margin-inline:auto; padding:.75rem 1rem;
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.45rem 1rem;
+  background:#fffdf7; color:#173d31; border:1px solid #afbea8; border-radius:14px;
+  box-shadow:0 8px 28px #122f2540; font: .875rem/1.45 system-ui,sans-serif;
+  max-height:calc(100dvh - 1rem); overflow:auto;
+}
+.nz-consent:not([hidden]) {animation:nz-consent-enter .22s ease-out both}
+@keyframes nz-consent-enter {from{transform:translateY(1rem);opacity:0} to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce) {.nz-consent:not([hidden]){animation:none}}
+.nz-consent__copy p {margin:.2rem 0 0}
+.nz-consent__copy a {text-underline-offset:.2em; white-space:nowrap}
+.nz-consent__actions {display:flex; gap:.5rem}
+.nz-consent__actions button {
+  flex:1; appearance:none; background:#edf3e7; color:#173d31; border:1px solid #739078;
+  min-height:44px; padding:.35rem .85rem; border-radius:8px; font:inherit; font-weight:680; cursor:pointer;
+}
+.nz-consent__actions button:hover:not(:disabled) {background:#ddebd8}
+.nz-consent__actions button:disabled {opacity:.6;cursor:default}
+.nz-consent__actions button:focus-visible,.nz-consent a:focus-visible {outline:3px solid #8f4900;outline-offset:3px}
+.nz-consent [data-analytics-status] {grid-column:1/-1;margin:0;color:#8c3829}
+@media(max-width:560px) {
+  .nz-consent {grid-template-columns:1fr;padding:.625rem .75rem}
+}
+main.nz-policy {max-width:720px;margin:0 auto 2rem;padding:1rem 1rem 0;line-height:1.7}
+.nz-policy h1 {font-size:clamp(1.65rem,6vw,2.55rem);overflow-wrap:anywhere}
+.nz-policy h2 {font-size:1.2rem}
+.nz-policy section {margin:1.5rem 0}
+.nz-policy .nz-consent__actions {max-width:24rem}
+
+html:has(.nz-consent:not([hidden])) {scroll-padding-bottom:9rem}

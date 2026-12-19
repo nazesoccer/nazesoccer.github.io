@@ -30,11 +30,8 @@ function mock(options = {}) {
   return {win, doc, scripts, get reloads() {return reloads;}, save(choice) {saved = choice;},
     start: () => connectCloudflare(win, doc), load: () => win.dispatchEvent(new Event('load')),
     denyOnPage() {
-      const event = new Event('click');
-      const target = {closest: s => s === '[data-ga4-reject]' ? target : null};
-      Object.defineProperty(event, 'target', {value: target});
-      doc.dispatchEvent(event);
       saved = 'deny';
+      win.dispatchEvent(Object.assign(new Event('nazesoccer:analytics-choice'), {detail: saved}));
     },
     async tick() {await new Promise(resolve => setTimeout(resolve, 0));},
     storageEvent(value) {
@@ -44,9 +41,15 @@ function mock(options = {}) {
 }
 for (const file of ['index.html','dojo.html','people.html']) {
   const html = readFileSync(new URL('../'+file, import.meta.url), 'utf8');
-  assert.equal((html.match(/\/assets\/cloudflare-analytics\.mjs\?v=2/g)??[]).length, 1, file);
-  assert.match(html, /href="\/#analytics-settings"/, file);
+  assert.equal((html.match(/\/assets\/cloudflare-analytics\.mjs\?v=3/g)??[]).length, 1, file);
+  assert.equal((html.match(/data-analytics-banner/g)??[]).length, 1, file);
+  assert.match(html, /href="\/privacy\.html"/, file);
 }
+const policy = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
+assert.match(policy, /data-analytics-policy/);
+assert.match(policy, /analytics-preferences\.mjs/);
+assert.doesNotMatch(policy, /<script[^>]+(?:ga4\.mjs|cloudflare-analytics\.mjs|googletagmanager|cloudflareinsights)/);
+
 for (const pathname of ['/','/index.html','/dojo.html','/people.html','/#map','/dojo.html?utm_source=instagram&utm_medium=social&utm_campaign=dojo.reels-1&utm_id=win_26']) {
   const env = mock({url:origin+pathname});
   assert.equal(env.start(), true);
@@ -69,7 +72,7 @@ for (const options of [
   {navigation: origin+'/?person=example'}, {url:origin+'/#analytics-settings'}, {url:origin+'/#anything_else'},
   {url:'http://127.0.0.1:8000/dojo.html'}, {url:'https://elsewhere.example/dojo.html'},
   {referrer:'https://elsewhere.example/checkout'}, {referrer:origin+'/?token=private'},
-  {referrer:origin+'/checkout/'}, {saved:'deny'}, {storageBlocked:true},
+  {referrer:origin+'/checkout/'}, {url:origin+'/privacy.html'}, {referrer:origin+'/privacy.html'}, {saved:'deny'}, {storageBlocked:true},
   {navigator:{globalPrivacyControl:true}}, {navigator:{doNotTrack:'1'}},
 ]) {
   const env = mock(options);

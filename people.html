@@ -6,9 +6,9 @@
 <title>人物図鑑 | なぜサッカー</title><link rel="icon" href="./nazesoccer-mark.svg?v=1" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="./assets/style.css?v=20261213pair"><link rel="stylesheet" href="./assets/people.css?v=20261213pair">
 <script type="module" src="./assets/people.js?v=20261215allpeople"></script>
-<link rel="stylesheet" href="./assets/analytics-choice.css">
 <link rel="stylesheet" href="/assets/header.css?v=20261215">
 <link rel="stylesheet" href="/assets/footer.css?v=20261215-common">
+<link rel="stylesheet" href="/assets/analytics-preferences.css?v=1">
 </head>
 <body>
 <header class="mast site-header">
@@ -43,8 +43,20 @@
     <a href="/people.html">人物図鑑</a>
     <a href="/dojo.html">サッカー問題道場</a>
   </nav>
-  <a class="nz-footer-settings-link" href="/#analytics-settings">アクセス解析の設定</a>
+  <a class="nz-footer-settings-link" href="/privacy.html">プライバシーポリシー</a>
 </footer>
-<script type="module" src="./assets/ga4.mjs"></script>
-<script type="module" src="/assets/cloudflare-analytics.mjs?v=2"></script>
+<script type="module" src="./assets/ga4.mjs?v=2"></script>
+<aside class="nz-consent" data-analytics-banner aria-labelledby="nz-consent-heading" hidden>
+  <div class="nz-consent__copy">
+    <strong id="nz-consent-heading">アクセス解析について</strong>
+    <p>Google アナリティクスの利用を選べます。後から <a href="/privacy.html">プライバシーポリシー</a> で変更できます。</p>
+  </div>
+  <div class="nz-consent__actions">
+    <button type="button" data-analytics-choice="deny">拒否する</button>
+    <button type="button" data-analytics-choice="grant">許可する</button>
+  </div>
+  <p data-analytics-status role="status" hidden></p>
+</aside>
+<script type="module" src="/assets/cloudflare-analytics.mjs?v=3"></script>
+<script type="module" src="/assets/analytics-preferences.mjs?v=1"></script>
 </body></html>
