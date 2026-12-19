@@ -44,10 +44,10 @@ function mock(options = {}) {
 }
 for (const file of ['index.html','dojo.html','people.html']) {
   const html = readFileSync(new URL('../'+file, import.meta.url), 'utf8');
-  assert.equal((html.match(/\/assets\/cloudflare-analytics\.mjs\?v=1/g)??[]).length, 1, file);
+  assert.equal((html.match(/\/assets\/cloudflare-analytics\.mjs\?v=2/g)??[]).length, 1, file);
   assert.match(html, /href="\/#analytics-settings"/, file);
 }
-for (const pathname of ['/','/index.html','/dojo.html','/people.html','/#map']) {
+for (const pathname of ['/','/index.html','/dojo.html','/people.html','/#map','/dojo.html?utm_source=instagram&utm_medium=social&utm_campaign=dojo.reels-1&utm_id=win_26']) {
   const env = mock({url:origin+pathname});
   assert.equal(env.start(), true);
   env.start();
@@ -61,6 +61,11 @@ for (const pathname of ['/','/index.html','/dojo.html','/people.html','/#map']) 
 }
 for (const options of [
   {url: origin+'/checkout/'}, {url:origin+'/dojo.html?token=private'},
+  {url:origin+'/dojo.html?utm_source=ig&email=x'}, {url:origin+'/dojo.html?utm_source=ig&token=private'},
+  {url:origin+'/dojo.html?utm_source=ig&utm_source=ig'}, {url:origin+'/dojo.html?utm_source='},
+  {url:origin+'/dojo.html?utm_campaign=x%40domain.test'}, {url:origin+'/dojo.html?utm_campaign='+'x'.repeat(65)},
+  {navigation: origin+'/dojo.html?token=cleaned', url: origin+'/dojo.html?utm_source=ig'},
+  {referrer:origin+'/dojo.html?utm_source=ig&token=private'},
   {navigation: origin+'/?person=example'}, {url:origin+'/#analytics-settings'}, {url:origin+'/#anything_else'},
   {url:'http://127.0.0.1:8000/dojo.html'}, {url:'https://elsewhere.example/dojo.html'},
   {referrer:'https://elsewhere.example/checkout'}, {referrer:origin+'/?token=private'},

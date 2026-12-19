@@ -4,9 +4,20 @@ const preference = 'nazesoccer.analytics.v1';
 const tagUrl = 'https://static.cloudflareinsights.com/beacon.min.js';
 const token = '1e19c2b7ee7c43feb0a339cb74d386ac';
 
+const publicUtmKeys = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id']);
+function safeQuery(search) {
+  if (!search) return true;
+  const seen = new Set();
+  for (const [key, value] of new URLSearchParams(search)) {
+    if (!publicUtmKeys.has(key) || seen.has(key) || !/^[A-Za-z0-9._-]{1,64}$/.test(value)) return false;
+    seen.add(key);
+  }
+  return seen.size > 0;
+}
+
 export function connectCloudflare(w = window, d = document) {
   const safeLocation = ({origin: here, pathname, search, hash}) => here === origin && pages.has(pathname)
-    && !search && (!hash || ((pathname === '/' || pathname === '/index.html') && hash === '#map'));
+    && safeQuery(search) && (!hash || ((pathname === '/' || pathname === '/index.html') && hash === '#map'));
   const safePage = () => {
     if (!safeLocation(w.location)) return false;
     // A page can sanitize its address after entry. Inspect the original navigation
@@ -22,9 +33,9 @@ export function connectCloudflare(w = window, d = document) {
     try {
       if (d.referrer) {
         const cameFrom = new URL(d.referrer);
-        if (cameFrom.username || cameFrom.password || cameFrom.search || cameFrom.hash
+        if (cameFrom.username || cameFrom.password || cameFrom.hash
           || !['https:', 'http:'].includes(cameFrom.protocol)
-          || (cameFrom.origin === origin ? !pages.has(cameFrom.pathname) : cameFrom.pathname !== '/')) return false;
+          || (cameFrom.origin === origin ? !safeLocation(cameFrom) : (cameFrom.pathname !== '/' || cameFrom.search))) return false;
       }
       return w.localStorage.getItem(preference) !== 'deny';
     } catch { return false; }
